@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Sidebar } from "@/components/Sidebar";
+import { AuthenticatedLayout } from "@/components/AuthenticatedLayout";
 
 export const metadata: Metadata = {
     title: "Legal AI Platform",
@@ -22,10 +22,7 @@ export default function RootLayout({
                 />
             </head>
             <body>
-                <div className="app-layout">
-                    <Sidebar />
-                    <main className="main-content">{children}</main>
-                </div>
+                <AuthenticatedLayout>{children}</AuthenticatedLayout>
             </body>
         </html>
     );

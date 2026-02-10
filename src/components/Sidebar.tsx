@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
     FileSearch,
     Shield,
@@ -10,6 +10,7 @@ import {
     FileText,
     Briefcase,
     Home,
+    LogOut,
 } from "lucide-react";
 import { SKILLS } from "@/lib/skills";
 
@@ -24,6 +25,13 @@ const ICON_MAP: Record<string, React.ElementType> = {
 
 export function Sidebar() {
     const pathname = usePathname();
+    const router = useRouter();
+
+    const handleLogout = async () => {
+        await fetch("/api/auth/logout", { method: "POST" });
+        router.push("/login");
+        router.refresh();
+    };
 
     return (
         <aside className="sidebar">
@@ -60,11 +68,16 @@ export function Sidebar() {
                 })}
             </nav>
 
+            <button className="logout-btn" onClick={handleLogout}>
+                <LogOut size={16} />
+                Sign Out
+            </button>
+
             <div
                 style={{
                     borderTop: "1px solid var(--border-color)",
                     paddingTop: 16,
-                    marginTop: 16,
+                    marginTop: 8,
                     fontSize: 11,
                     color: "var(--text-muted)",
                     lineHeight: 1.5,
